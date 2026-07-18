@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header text-white text-center"
+                 style="background:linear-gradient(90deg,#EF4444,#DC2626);">
+
+                <h2 class="mb-0">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    Delete Product
+
+                </h2>
+
+            </div>
+
+            <div class="card-body text-center p-5">
+
+                {% if product.image %}
+
+                <img src="{{ product.image.url }}"
+                     class="img-thumbnail shadow mb-4"
+                     style="width:250px;height:250px;object-fit:cover;">
+
+                {% endif %}
+
+                <h2 class="fw-bold">
+
+                    {{ product.name }}
+
+                </h2>
+
+                <p class="text-muted fs-5">
+
+                    {{ product.brand }}
+
+                </p>
+
+                <div class="alert alert-danger mt-4">
+
+                    <h4>
+
+                        <i class="bi bi-trash-fill"></i>
+
+                        Are you sure?
+
+                    </h4>
+
+                    <p class="mb-0">
+
+                        This product will be permanently deleted.
+                        This action cannot be undone.
+
+                    </p>
+
+                </div>
+
+                <div class="row text-start mt-4">
+
+                    <div class="col-md-6">
+
+                        <p>
+
+                            <strong>Category:</strong>
+
+                            {{ product.category }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Gender:</strong>
+
+                            {{ product.gender }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Size:</strong>
+
+                            {{ product.size }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <p>
+
+                            <strong>Color:</strong>
+
+                            {{ product.color }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Price:</strong>
+
+                            ${{ product.price }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Stock:</strong>
+
+                            {{ product.stock }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form method="POST" class="mt-4">
+
+                    {% csrf_token %}
+
+                    <a href="{% url 'list-product' %}"
+                       class="btn btn-secondary btn-lg">
+
+                        <i class="bi bi-arrow-left-circle"></i>
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-danger btn-lg">
+
+                        <i class="bi bi-trash-fill"></i>
+
+                        Delete Product
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

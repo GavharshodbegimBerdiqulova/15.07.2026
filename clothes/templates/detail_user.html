@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header text-center text-white"
+                 style="background:linear-gradient(90deg,#6366F1,#8B5CF6);">
+
+                <h2>
+
+                    <i class="bi bi-person-circle"></i>
+
+                    User Profile
+
+                </h2>
+
+            </div>
+
+            <div class="card-body p-5">
+
+                <div class="text-center">
+
+                    {% if user.image %}
+
+                        <img src="{{ user.image.url }}"
+                             class="rounded-circle shadow"
+                             style="width:180px;
+                                    height:180px;
+                                    object-fit:cover;">
+
+                    {% else %}
+
+                        <img src="https://via.placeholder.com/180"
+                             class="rounded-circle shadow">
+
+                    {% endif %}
+
+                    <h2 class="mt-4 fw-bold">
+
+                        {{ user.first_name }}
+                        {{ user.last_name }}
+
+                    </h2>
+
+                    <p class="text-muted">
+
+                        @{{ user.username }}
+
+                    </p>
+
+                </div>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <h6 class="text-primary">
+
+                            <i class="bi bi-envelope-fill"></i>
+
+                            Email
+
+                        </h6>
+
+                        <p>
+
+                            {{ user.email }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <h6 class="text-primary">
+
+                            <i class="bi bi-telephone-fill"></i>
+
+                            Phone
+
+                        </h6>
+
+                        <p>
+
+                            {{ user.phone }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <h6 class="text-primary">
+
+                            <i class="bi bi-person-fill"></i>
+
+                            Username
+
+                        </h6>
+
+                        <p>
+
+                            {{ user.username }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <h6 class="text-primary">
+
+                            <i class="bi bi-hash"></i>
+
+                            User ID
+
+                        </h6>
+
+                        <p>
+
+                            {{ user.id }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <a href="{% url 'update-user' user.id %}"
+                       class="btn btn-warning me-2">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Update
+
+                    </a>
+
+                    <a href="{% url 'delete-user' user.id %}"
+                       class="btn btn-danger me-2">
+
+                        <i class="bi bi-trash-fill"></i>
+
+                        Delete
+
+                    </a>
+
+                    <a href="{% url 'list-user' %}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

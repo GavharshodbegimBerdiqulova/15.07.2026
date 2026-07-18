@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-5">
+
+        <div class="card shadow border-0">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}"
+                     class="img-fluid rounded"
+                     style="height:500px; object-fit:cover;">
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-7">
+
+        <span class="badge bg-primary fs-6">
+
+            {{ product.category }}
+
+        </span>
+
+        <h1 class="fw-bold mt-3">
+
+            {{ product.name }}
+
+        </h1>
+
+        <h5 class="text-muted">
+
+            {{ product.brand }}
+
+        </h5>
+
+        <div class="mt-3 mb-3">
+
+            ⭐⭐⭐⭐⭐
+
+            <small class="text-muted">
+
+                (4.9 Reviews)
+
+            </small>
+
+        </div>
+
+        <h2 class="text-success fw-bold">
+
+            ${{ product.price }}
+
+        </h2>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h6>
+
+                    <strong>Gender:</strong>
+
+                    {{ product.gender }}
+
+                </h6>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h6>
+
+                    <strong>Size:</strong>
+
+                    {{ product.size }}
+
+                </h6>
+
+            </div>
+
+            <div class="col-md-6 mt-3">
+
+                <h6>
+
+                    <strong>Color:</strong>
+
+                    {{ product.color }}
+
+                </h6>
+
+            </div>
+
+            <div class="col-md-6 mt-3">
+
+                <h6>
+
+                    <strong>Stock:</strong>
+
+                    {{ product.stock }}
+
+                </h6>
+
+            </div>
+
+            <div class="col-md-6 mt-3">
+
+                <h6>
+
+                    <strong>Status:</strong>
+
+                    {% if product.status == "Available" %}
+
+                        <span class="badge bg-success">
+
+                            Available
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-danger">
+
+                            Out of Stock
+
+                        </span>
+
+                    {% endif %}
+
+                </h6>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h4>
+
+            Description
+
+        </h4>
+
+        <p class="text-muted">
+
+            {{ product.description }}
+
+        </p>
+
+        <div class="mt-4">
+
+            <a href="{% url 'update-product' product.id %}"
+               class="btn btn-warning">
+
+                <i class="bi bi-pencil-square"></i>
+
+                Update
+
+            </a>
+
+            <a href="{% url 'delete-product' product.id %}"
+               class="btn btn-danger">
+
+                <i class="bi bi-trash-fill"></i>
+
+                Delete
+
+            </a>
+
+            <a href="{% url 'list-product' %}"
+               class="btn btn-primary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
