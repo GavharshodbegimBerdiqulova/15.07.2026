@@ -5,23 +5,13 @@ from .models import Category, Brand, Product, Order
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ["name"]
-
-    search_fields = [
-        "name",
-    ]
+    search_fields = ["name"]
 
 
 @admin.register(Brand)
 class BrandAdmin(admin.ModelAdmin):
-    list_display = [
-        "name",
-        "country",
-    ]
-
-    search_fields = [
-        "name",
-        "country",
-    ]
+    list_display = ["name", "country"]
+    search_fields = [ "name", "country"]
 
 
 @admin.register(Product)

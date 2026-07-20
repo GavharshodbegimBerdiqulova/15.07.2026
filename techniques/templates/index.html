@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.hero{
+
+    background:linear-gradient(135deg,#2563EB,#06B6D4);
+    border-radius:30px;
+    padding:70px 50px;
+    color:white;
+    overflow:hidden;
+
+}
+
+.hero h1{
+
+    font-size:60px;
+    font-weight:700;
+
+}
+
+.hero p{
+
+    font-size:18px;
+    margin-top:20px;
+    color:#e2e8f0;
+
+}
+
+.hero img{
+
+    width:100%;
+    animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+
+}
+
+.hero-btn{
+
+    margin-top:30px;
+
+}
+
+.stat-card{
+
+    background:white;
+    color:#111827;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.stat-card i{
+
+    font-size:45px;
+    color:#2563EB;
+
+}
+
+.stat-card h2{
+
+    margin-top:15px;
+    font-weight:bold;
+
+}
+
+.section-title{
+
+    text-align:center;
+    margin:70px 0 40px;
+    color:white;
+    font-weight:bold;
+
+}
+
+.feature{
+
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    transition:.3s;
+
+}
+
+.feature:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.feature i{
+
+    font-size:50px;
+    color:#2563EB;
+
+}
+
+.feature h4{
+
+    margin-top:20px;
+
+}
+
+</style>
+
+<div class="hero">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h1>
+
+Future of Technology
+
+</h1>
+
+<p>
+
+Discover premium laptops, smartphones, gaming accessories,
+headphones, smart watches and more.
+
+</p>
+
+<div class="hero-btn">
+
+<a href="{% url 'list-product' %}" class="btn btn-light btn-lg">
+
+<i class="bi bi-bag-fill"></i>
+
+Shop Now
+
+</a>
+
+<a href="{% url 'create-product' %}" class="btn btn-outline-light btn-lg ms-3">
+
+Add Product
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"
+class="img-fluid rounded-4">
+
+</div>
+
+</div>
+
+</div>
+
+<h2 class="section-title">
+
+Store Statistics
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="stat-card">
+
+<i class="bi bi-phone-fill"></i>
+
+<h2>500+</h2>
+
+<p>Products</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stat-card">
+
+<i class="bi bi-award-fill"></i>
+
+<h2>30+</h2>
+
+<p>Brands</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stat-card">
+
+<i class="bi bi-people-fill"></i>
+
+<h2>10K+</h2>
+
+<p>Customers</p>
+
+</div>
+
+</div>
+
+</div>
+
+<h2 class="section-title">
+
+Why Choose Us
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="feature">
+
+<i class="bi bi-truck"></i>
+
+<h4>Fast Delivery</h4>
+
+<p>
+
+Delivery across the country within 24 hours.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature">
+
+<i class="bi bi-shield-check"></i>
+
+<h4>Official Warranty</h4>
+
+<p>
+
+All products come with an official warranty.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature">
+
+<i class="bi bi-headset"></i>
+
+<h4>24/7 Support</h4>
+
+<p>
+
+Professional customer support anytime.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

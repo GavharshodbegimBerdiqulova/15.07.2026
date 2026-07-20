@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}
+User Detail
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.profile-card{
+
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.profile-header{
+
+    background:linear-gradient(135deg,#2563EB,#06B6D4);
+    padding:50px;
+    text-align:center;
+    color:white;
+
+}
+
+.avatar{
+
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:white;
+    color:#2563EB;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    font-weight:bold;
+    margin:auto;
+    margin-bottom:20px;
+
+}
+
+.profile-body{
+
+    padding:40px;
+
+}
+
+.info{
+
+    padding:15px;
+    border-bottom:1px solid #e5e7eb;
+    font-size:18px;
+
+}
+
+.info strong{
+
+    color:#2563EB;
+
+}
+
+</style>
+
+<div class="profile-card">
+
+<div class="profile-header">
+
+<div class="avatar">
+
+{{ user.first_name|first }}{{ user.last_name|first }}
+
+</div>
+
+<h2>
+
+{{ user.first_name }} {{ user.last_name }}
+
+</h2>
+
+<p>
+
+@{{ user.username }}
+
+</p>
+
+</div>
+
+<div class="profile-body">
+
+<div class="info">
+
+<strong>Email :</strong>
+
+{{ user.email }}
+
+</div>
+
+<div class="info">
+
+<strong>Phone :</strong>
+
+{{ user.phone }}
+
+</div>
+
+<div class="info">
+
+<strong>Address :</strong>
+
+{{ user.adress }}
+
+</div>
+
+<div class="info">
+
+<strong>Username :</strong>
+
+{{ user.username }}
+
+</div>
+
+<div class="mt-4 d-flex gap-3">
+
+<a href="{% url 'update-user' user.pk %}"
+class="btn btn-success">
+
+<i class="bi bi-pencil-fill"></i>
+
+Update
+
+</a>
+
+<a href="{% url 'delete-user' user.pk %}"
+class="btn btn-danger">
+
+<i class="bi bi-trash-fill"></i>
+
+Delete
+
+</a>
+
+<a href="{% url 'list-user' %}"
+class="btn btn-primary">
+
+<i class="bi bi-arrow-left"></i>
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

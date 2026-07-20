@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Products
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.title{
+
+    color:white;
+    font-weight:700;
+
+}
+
+.product-card{
+
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.35s;
+    box-shadow:0 15px 30px rgba(0,0,0,.2);
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(37,99,235,.3);
+
+}
+
+.product-card img{
+
+    width:100%;
+    height:250px;
+    object-fit:cover;
+
+}
+
+.product-body{
+
+    padding:20px;
+
+}
+
+.product-title{
+
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+.brand{
+
+    color:#6b7280;
+    font-size:15px;
+
+}
+
+.price{
+
+    color:#2563EB;
+    font-size:26px;
+    font-weight:bold;
+
+}
+
+.badge-status{
+
+    font-size:14px;
+    padding:8px 15px;
+    border-radius:20px;
+
+}
+
+.action-btn{
+
+    width:100%;
+
+}
+
+.empty-box{
+
+    background:white;
+    padding:60px;
+    border-radius:20px;
+    text-align:center;
+
+}
+
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+<h2 class="title">
+
+<i class="bi bi-phone-fill"></i>
+
+Our Products
+
+</h2>
+
+<a href="{% url 'create-product' %}" class="btn btn-primary">
+
+<i class="bi bi-plus-circle-fill"></i>
+
+Add Product
+
+</a>
+
+</div>
+
+<div class="row g-4">
+
+{% for product in products %}
+
+<div class="col-lg-4 col-md-6">
+
+<div class="product-card">
+
+<img src="{{ product.image.url }}">
+
+<div class="product-body">
+
+<h4 class="product-title">
+
+{{ product.name }}
+
+</h4>
+
+<p class="brand">
+
+{{ product.brand }}
+
+</p>
+
+<p>
+
+Category :
+
+<strong>
+
+{{ product.category }}
+
+</strong>
+
+</p>
+
+<p>
+
+Model :
+
+<strong>
+
+{{ product.model }}
+
+</strong>
+
+</p>
+
+<p>
+
+Warranty :
+
+<strong>
+
+{{ product.get_warranty_display }}
+
+</strong>
+
+</p>
+
+<h3 class="price">
+
+${{ product.price }}
+
+</h3>
+
+<p>
+
+Stock :
+
+<strong>
+
+{{ product.stock }}
+
+</strong>
+
+</p>
+
+{% if product.status == "Available" %}
+
+<span class="badge bg-success badge-status">
+
+{{ product.status }}
+
+</span>
+
+{% elif product.status == "Out of Stock" %}
+
+<span class="badge bg-danger badge-status">
+
+{{ product.status }}
+
+</span>
+
+{% else %}
+
+<span class="badge bg-warning text-dark badge-status">
+
+{{ product.status }}
+
+</span>
+
+{% endif %}
+
+<hr>
+
+<div class="d-grid gap-2">
+
+<a href="{% url 'detail-product' product.pk %}"
+class="btn btn-primary action-btn">
+
+<i class="bi bi-eye-fill"></i>
+
+Details
+
+</a>
+
+<a href="{% url 'update-product' product.pk %}"
+class="btn btn-success action-btn">
+
+<i class="bi bi-pencil-fill"></i>
+
+Update
+
+</a>
+
+<a href="{% url 'delete-product' product.pk %}"
+class="btn btn-danger action-btn">
+
+<i class="bi bi-trash-fill"></i>
+
+Delete
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="col-12">
+
+<div class="empty-box">
+
+<i class="bi bi-box-seam display-1 text-primary"></i>
+
+<h3 class="mt-4">
+
+No Products Available
+
+</h3>
+
+<p>
+
+Please add your first product.
+
+</p>
+
+<a href="{% url 'create-product' %}"
+class="btn btn-primary">
+
+Add Product
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

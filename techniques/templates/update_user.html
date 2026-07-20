@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Update User
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.form-card{
+
+    max-width:850px;
+    margin:auto;
+    background:white;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.form-title{
+
+    text-align:center;
+    color:#2563EB;
+    font-weight:700;
+    margin-bottom:35px;
+
+}
+
+.form-label{
+
+    font-weight:600;
+    color:#111827;
+
+}
+
+.form-control{
+
+    border-radius:12px;
+    padding:12px;
+
+}
+
+.form-control:focus{
+
+    border-color:#2563EB;
+    box-shadow:0 0 10px rgba(37,99,235,.25);
+
+}
+
+.btn-update{
+
+    width:100%;
+    border-radius:50px;
+    padding:12px;
+    font-size:18px;
+
+}
+
+</style>
+
+<div class="form-card">
+
+<h2 class="form-title">
+
+<i class="bi bi-pencil-square"></i>
+
+Update User
+
+</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+First Name
+
+</label>
+
+{{ form.first_name }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Last Name
+
+</label>
+
+{{ form.last_name }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Username
+
+</label>
+
+{{ form.username }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Email
+
+</label>
+
+{{ form.email }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Phone
+
+</label>
+
+{{ form.phone }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Address
+
+</label>
+
+{{ form.adress }}
+
+</div>
+
+</div>
+
+<div class="d-grid mt-4">
+
+<button class="btn btn-success btn-update">
+
+<i class="bi bi-check-circle-fill"></i>
+
+Update User
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}
